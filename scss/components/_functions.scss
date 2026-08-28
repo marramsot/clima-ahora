@@ -1,0 +1,6 @@
+//importa módulo matemático de Sass
+@use "sass:math";
+//convierte un valor de pixeles a rem
+@function pxToRem($pixels){
+    @return math.div($pixels,16) * 1rem;
+}
