@@ -51,5 +51,11 @@ searchForm.addEventListener("submit",(event)=> {
 
     //busca el nombre de la ciudad en la api
     searchCity(cityName);
-})
+});
+cityInput.addEventListener("input", () =>{
+    searchError.textContent="";
+    console.log("escribiendo");
+    console.log(searchError);
+    searchError.textContent="";
+});
 
