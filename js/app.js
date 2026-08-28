@@ -22,7 +22,7 @@ async function searchCity(cityName) {
                 }
             }
         );
-        //console.log(response.data);
+      
         if(!response.data.results || response.data.results.length ===0){
             searchError.textContent="No encontramos esa ciudad, intenta nuevamente.";
             cityInput.value="";
@@ -48,7 +48,7 @@ searchForm.addEventListener("submit",(event)=> {
     event.preventDefault();
     //obtiene el nombre de la ciudad y elimina espacios innecesarios
     const cityName= cityInput.value.trim();
-    //console.log(cityName);
+
     //busca el nombre de la ciudad en la api
     searchCity(cityName);
 })

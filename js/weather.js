@@ -23,8 +23,7 @@ async function getWeather(latitude, longitude) {
             }
           } 
         );
-        //Muestra en consola para comprobar
-        console.log(response.data);
+       
         //muestra los datos en la página
         showWeather(response.data);
         showForecast(response.data);
