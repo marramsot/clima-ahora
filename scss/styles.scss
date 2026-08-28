@@ -1,0 +1,205 @@
+//importa las variables
+@use "./components/variables" as v;
+//importa los mixins
+@use "./components/mixins" as m;
+//importa las funciones
+@use "./components/functions" as f;
+
+//elimina los margenes y espacios predeterminados del navegador
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+//estilos generales de la página
+body{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    background-color: v.$background-color;
+    color: v.$text-color;
+    min-height: 100vh;
+}
+//Encabezado principal
+.header{
+    text-align: center;
+    padding: f.pxToRem(40) f.pxToRem(20);
+    //titulo del encabezado
+    &__title{
+        color: v.$prymary-color;
+        font-size: f.pxToRem(40);
+        margin-bottom: f.pxToRem(8);
+    }
+    //descripcion
+    &__description{
+        color: v.$light-text-color;
+        font-size: f.pxToRem(18);
+    }
+}
+//contenedor de la seccion de búsqueda
+.search{
+    width: 90%;
+    max-width: f.pxToRem(650);
+    margin: 0 auto;
+
+    &__error{
+        color: #dc2626;
+        font-size: f.pxToRem(14);
+        margin-top: f.pxToRem(10);
+        text-align: center;
+        min-height: f.pxToRem(20);
+    }
+    //formulario para buscar una ciudad
+    &__form{
+        display: flex;
+        align-items: end;
+        gap: f.pxToRem(10);
+    }
+    //texto que indica que debe escribir el usuario.
+    &__label{
+        font-size: f.pxToRem(16);
+    }
+    //campo donde el usuario escribe la ciudad
+    &__input{
+        flex: 1;
+        padding: f.pxToRem(12);
+        border: 1px solid v.$secondary-color;
+        border-radius: v.$small-border-radius;
+        font-size: f.pxToRem(16);
+    }
+    //boton buscar
+    &__button{
+        padding: f.pxToRem(12) f.pxToRem(24);
+        border: none;
+        border-radius: v.$small-border-radius;
+        background-color: v.$prymary-color;
+        color: v.$card-color;
+        font-size: f.pxToRem(16);
+        cursor: pointer;
+    }
+    //formulario para buscar ciudad
+    &__form{
+        display: flex;
+        align-items: end;
+        gap: f.pxToRem(10);
+        //acomada de manera vertical en dispositivos móviles
+        @include m.mobile {
+            flex-direction: column;
+            align-items: stretch;
+        }
+    }
+    &__field{
+        display: flex;
+        flex-direction: column;
+        gap: f.pxToRem(6);
+        flex: 1;
+    }
+}
+//sección que muestra el resultado del clima
+.weather-detail{
+    width: 90%;
+    max-width: f.pxToRem(650);
+    margin: f.pxToRem(20) auto 0;
+    padding-bottom: f.pxToRem(40);
+  
+    //icono del clima actual
+    &__icon{
+        font-size: f.pxToRem(64);
+        margin-bottom: f.pxToRem(12);
+    }
+    //tarjeta con la información del clima
+    &__card{
+        background-color: v.$card-color;
+        border-radius: v.$border-radius;
+        padding: f.pxToRem(40);
+        text-align: center;
+        box-shadow: 0 f.pxToRem(8) f.pxToRem(25) rgba(0,0,0, 0.12);
+        border: 1px solid rgba(37,99,235, 0.12);
+        min-height: f.pxToRem(300);
+    }
+    //Nombre de la ciudad
+    &__city{
+        color: v.$prymary-color;
+        font-size: f.pxToRem(28);
+        margin-bottom: f.pxToRem(16);
+    }
+    //temperatura
+    &__temperature{
+        font-size: f.pxToRem(56);
+        font-weight: bold;
+        margin-bottom: f.pxToRem(20);
+    }
+    //información adicional
+    &__info{
+        color: v.$light-text-color;
+        font-size: f.pxToRem(18);
+        margin-bottom: f.pxToRem(12);
+
+    }
+    //celular
+    @include m.mobile{
+        &__card{
+                padding: f.pxToRem(20);
+            }
+            &__temperature{
+                font-size: f.pxToRem(44);
+            }
+        }
+    
+}
+
+//pronostico para los próximos días
+.forecast{
+    width: 90%;
+    max-width: f.pxToRem(900);
+    margin: f.pxToRem(40) auto;
+    text-align: center;
+
+    //ícono del clima cada día
+    &__icon{
+        font-size: f.pxToRem(36);
+        margin-bottom: f.pxToRem(10);
+    }
+    //titulo del pronóstico
+    &__title{
+        color: v.$prymary-color;
+        font-size: f.pxToRem(26);
+        margin-bottom: f.pxToRem(25);
+    }
+    //contenedor de las tarjetas
+    &__list{
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(f.pxToRem(140),1fr));
+        gap: f.pxToRem(16);
+    }
+    //tarjeta correspondiente a cada día
+    &__card{
+        background-color: v.$card-color;
+        border-radius: v.$small-border-radius;
+        padding: f.pxToRem(20);
+        box-shadow: 0 f.pxToRem(4) f.pxToRem(12) rgba(0,0,0, 0.1);
+
+    }
+    //Fecha
+    &__date{
+        color: v.$prymary-color;
+        font-size: f.pxToRem(17);
+        margin-bottom:f.pxToRem(12) ;
+    }
+    //temperatura maxima y mínima
+    &__temperature{
+        font-size: f.pxToRem(15);
+        margin-bottom: f.pxToRem(6);
+    }
+    //en tablet 2 tarjetas por fila
+    @include m.tablet{
+        &__list{
+            grid-template-columns: repeat(2,1fr);
+        }
+    }
+    //celular 1 tarjeta por fila
+    @include m.mobile{
+        &__list{
+            grid-template-columns: 1fr;
+        }
+    }
+}
+

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./scss/styles.css">
+     <script defer src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script defer src="./js/weather.js"></script>
+    <title>Clima|Clima Ahora</title>
+</head>
+<body>
+   <header class="header">
+    <h1 class="header__title">Clima Ahora</h1>
+   </header> 
+   <main class="weather-detail">
+    <a class="weather-detail__back" href="./index.html">
+        &Larr; Buscar otra ciudad
+    </a>
+    <!--Acá se mostrará la información del clima-->
+    <section class="weather-detail__card" id="weatherResult">
+
+    </section>
+    <section class="forecast">
+        <h2 class="forecast__title">Pronostico de los próximos días</h2>
+        <div class="forecast__list" id="forecastList">
+
+        </div>
+    </section>
+   </main>
+</body>
+</html>
