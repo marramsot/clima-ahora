@@ -24,7 +24,7 @@ body{
     padding: f.pxToRem(40) f.pxToRem(20);
     //titulo del encabezado
     &__title{
-        color: v.$prymary-color;
+        color: v.$primary-color;
         font-size: f.pxToRem(40);
         margin-bottom: f.pxToRem(8);
     }
@@ -70,7 +70,7 @@ body{
         padding: f.pxToRem(12) f.pxToRem(24);
         border: none;
         border-radius: v.$small-border-radius;
-        background-color: v.$prymary-color;
+        background-color: v.$primary-color;
         color: v.$card-color;
         font-size: f.pxToRem(16);
         cursor: pointer;
@@ -91,6 +91,24 @@ body{
         flex-direction: column;
         gap: f.pxToRem(6);
         flex: 1;
+    }
+    &__results{
+        margin-top: f.pxToRem(16);
+        display: flex;
+        flex-direction: column;
+        gap: f.pxToRem(8);
+    }
+    &__result{
+        padding: f.pxToRem(12);
+        background-color: v.$card-color;
+        border: 1px solid v.$secondary-color;
+        border-radius: v.$small-border-radius;
+        cursor: pointer;
+        text-align: left;
+        &:hover{
+            background-color: v.$background-color;
+            border-radius: v.$primary-color;
+        }
     }
 }
 //sección que muestra el resultado del clima
@@ -117,7 +135,7 @@ body{
     }
     //Nombre de la ciudad
     &__city{
-        color: v.$prymary-color;
+        color: v.$primary-color;
         font-size: f.pxToRem(28);
         margin-bottom: f.pxToRem(16);
     }
@@ -160,7 +178,7 @@ body{
     }
     //titulo del pronóstico
     &__title{
-        color: v.$prymary-color;
+        color: v.$primary-color;
         font-size: f.pxToRem(26);
         margin-bottom: f.pxToRem(25);
     }
@@ -180,7 +198,7 @@ body{
     }
     //Fecha
     &__date{
-        color: v.$prymary-color;
+        color: v.$primary-color;
         font-size: f.pxToRem(17);
         margin-bottom:f.pxToRem(12) ;
     }
